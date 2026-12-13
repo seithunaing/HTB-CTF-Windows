@@ -50,6 +50,9 @@ wmic product get name,version
 
 # ── INTERESTING FILES ────────────────────────────────────────────────
 dir /s /b C:\*.txt C:\*.xml C:\*.conf C:\*.ini 2>nul | findstr /i pass
+
+C:\Users> cmd /c dir /s *pass* == *cred* == *vnc* == *config*
+
 Get-ChildItem -Path C:\ -Include *.txt,*.xml,*.conf -Recurse -ErrorAction
 SilentlyContinue | Select-String -Pattern 'password' | Select Path,LineNumber
 
